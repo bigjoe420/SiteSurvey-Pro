@@ -3,6 +3,14 @@
 > Standalone dual-band Wi-Fi 6 site-survey and RF diagnostics tool, built
 > entirely in C on ESP-IDF + FreeRTOS + LVGL — no laptop, no cloud, no phone app.
 
+## Watch the video
+
+See the hardware, feature walkthrough, browser flasher, and the three bugs that cost the most.
+
+[![Watch the SiteSurvey Pro build and feature walkthrough on YouTube](https://img.youtube.com/vi/-28gVk29-RQ/maxresdefault.jpg)](https://youtu.be/-28gVk29-RQ)
+
+[Watch on YouTube](https://youtu.be/-28gVk29-RQ)
+
 ![SiteSurvey Pro booting — LVGL splash on the NM-CYD-C5](docs/assets/demo.gif)
 
 **Board:** Guition **NM-CYD-C5** — ESP32-C5 development board with a 2.8" ST7789
@@ -113,14 +121,13 @@ idf.py -p COM3 flash monitor              # Windows
 │   │ wifi_scan   │ ───────────────────► │             │ ─────────────────► │           │
 │   │   task      │   (fixed 16 slots)   │             │   (fixed 4 slots)  │  ui_task  │
 │   └─────────────┘                      │             │                    │  (LVGL)   │
-│                                        │   main_task │                    └─────┬─────┘
-│   ┌─────────────┐      env_queue       │  (event     │                          │
-│   │  sensor     │ ───────────────────► │   loop)     │                          │
-│   │   task      │   (fixed 8 slots)    │             │                          │
-│   │ (BME680 +   │                      │             │                    ┌─────┴─────┐
-│   │   GPS)      │                      └─────────────┘                    │  ST7789   │
-│   └─────────────┘                                                         │   + XPT   │
-│                                                                           │  (SPI)    │
+│                                         │   main_task │                    └─────┬─────┘
+│                                         │  (event     │                          │
+│   ┌─────────────┐      env_queue       │     loop)   │                          │
+│   │  sensor     │ ───────────────────► │             │                    ┌─────┴─────┐
+│   │   task      │   (fixed 8 slots)    │             │                    │  ST7789   │
+│   │ (BME680 +   │                      └─────────────┘                    │  + XPT   │
+│   │   GPS)      │                                                         │  (SPI)    │
 └───────────────────────────────────────────────────────────────────────────┴───────────┘
 ```
 
